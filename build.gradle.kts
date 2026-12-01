@@ -1,3 +1,4 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
 plugins {
@@ -38,5 +39,19 @@ intellijPlatform {
 
     publishing {
         token = providers.environmentVariable("JETBRAINS_MARKETPLACE_TOKEN")
+    }
+
+    pluginVerification {
+        ides {
+            listOf(
+                IntelliJPlatformType.IntellijIdeaUltimate,
+                IntelliJPlatformType.PyCharmCommunity,
+                IntelliJPlatformType.PyCharmProfessional,
+                IntelliJPlatformType.GoLand,
+                IntelliJPlatformType.Rider,
+            ).forEach { type ->
+                create(type, "2026.2.5")
+            }
+        }
     }
 }

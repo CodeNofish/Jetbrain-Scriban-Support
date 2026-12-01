@@ -1,5 +1,8 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
+    <!-- Platform-only dependency: the plugin works in all JetBrains IDEs that ship the platform module. -->
+    <depends>com.intellij.modules.platform</depends>
+
     <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
     <id>cool.nofish.scriban</id>
 
@@ -15,6 +18,7 @@
     <description><![CDATA[
         Scriban template language support: syntax highlighting and editor assistance
         for Scriban scripts and mixed Scriban/HTML, text, and C# templates.
+        Works in IntelliJ IDEA, Rider, GoLand, PyCharm and other JetBrains IDEs.
         ]]></description>
 
     <!-- Extensions defined by the plugin.

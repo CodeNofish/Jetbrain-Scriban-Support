@@ -10,6 +10,18 @@ Its behavior is aligned with the [Scriban VSCode extension](https://github.com/l
 - Provides lightweight HTML/C# host highlighting for mixed template files.
 - Supports `#` line comments, `{%{ ... }%}` block comments, bracket matching, auto-closing/surrounding pairs, and VSCode-compatible indentation rules.
 
+## Supported IDEs
+
+The plugin depends only on `com.intellij.modules.platform`, so it can be installed in any JetBrains IDE built on that module, including:
+
+- IntelliJ IDEA
+- Rider
+- GoLand
+- PyCharm Community / Professional
+- Other JetBrains IDEs (WebStorm, PhpStorm, CLion, RubyMine, DataGrip, etc.)
+
+Run `./gradlew verifyPlugin` to check the plugin archive against these products with IntelliJ Plugin Verifier.
+
 ## File extensions
 
 | File type | Extensions |
