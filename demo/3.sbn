@@ -1,0 +1,24 @@
+<ul>
+{% for product in products %}
+    <li>
+        <strong>{{ product.name }}</strong>
+        价格: ¥{{ product.price }}
+        {% if product.description %}
+            <p>{{ product.description | string.truncate 20 }}</p>
+        {% end %}
+    </li>
+{% end %}
+</ul>
+
+
+用户名大写: {{ username | string.upcase }}
+文章摘要: {{ content | string.strip_html | string.truncatewords 30 }}
+发布日期: {{ created_at | date.to_string "%Y年%m月%d日" }}
+数组长度: {{ tags | array.size }}
+
+{# 假设后端已通过 ScriptObject.Import 注入了 calculate_tax 函数 #}
+商品原价: {{ price }}
+含税价格: {{ calculate_tax price rate:0.13 }}
+
+{# 多参数用空格分隔，命名参数用 key:value 形式 #}
+格式化金额: {{ format_currency amount:price symbol:"¥" }}

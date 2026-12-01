@@ -1,0 +1,40 @@
+# Scriban Support
+
+IntelliJ Platform plugin for the [Scriban](https://github.com/lunet-io/scriban) template language.
+Its behavior is aligned with the [Scriban VSCode extension](https://github.com/lunet-io/scriban-vscode).
+
+## Features
+
+- Registers Scriban file types with syntax highlighting for keywords, booleans, numbers, strings, escapes, comments and brackets.
+- Highlights Scriban snippets inside mixed templates delimited by `{{ ... }}` and `{%{ ... }%}`.
+- Provides lightweight HTML/C# host highlighting for mixed template files.
+- Supports `#` line comments, `{%{ ... }%}` block comments, bracket matching, auto-closing/surrounding pairs, and VSCode-compatible indentation rules.
+
+## File extensions
+
+| File type | Extensions |
+|---|---|
+| Scriban Script | `.scriban`, `.sbn` |
+| Scriban Text | `.scriban-txt`, `.sbn-txt`, `.sbntxt` |
+| Scriban HTML | `.scriban-html`, `.scriban-htm`, `.sbn-html`, `.sbn-htm`, `.sbnhtml`, `.sbnhtm` |
+| Scriban CSharp | `.scriban-cs`, `.sbn-cs`, `.sbncs` |
+
+## Build and test
+
+```bash
+./gradlew check
+```
+
+On Windows use `gradlew.bat check`.
+`check` runs the JUnit unit tests covering file type registration, lexer tokens, highlighting mappings and editor rules.
+
+## CI/CD
+
+- `build.yml` runs `check` and `buildPlugin` on pushes, pull requests and manual dispatch, and uploads the plugin ZIP as an artifact.
+- `publish.yml` publishes to JetBrains Marketplace when a GitHub Release is published, or when triggered manually with a version input. The `v` prefix of a release tag is stripped automatically.
+
+To enable publishing, add a repository secret named `JETBRAINS_MARKETPLACE_TOKEN` containing a JetBrains Marketplace permanent token with plugin upload permission. Publishing uses the `publishPlugin` task; set `JETBRAINS_MARKETPLACE_TOKEN` locally to publish from your machine.
+
+## License
+
+[MIT](LICENSE)

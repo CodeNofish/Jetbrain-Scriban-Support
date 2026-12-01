@@ -1,0 +1,50 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>cool.nofish.scriban</id>
+
+    <!-- Public plugin name should be written in Title Case.
+     Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Scriban Support</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://github.com/lunet-io/scriban">cool.nofish</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        Scriban template language support: syntax highlighting and editor assistance
+        for Scriban scripts and mixed Scriban/HTML, text, and C# templates.
+        ]]></description>
+
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="Scriban" implementationClass="cool.nofish.scriban.ScribanFileType"
+                  fieldName="INSTANCE" language="Scriban" extensions="scriban;sbn"/>
+        <fileType name="Scriban Text" implementationClass="cool.nofish.scriban.ScribanTextFileType"
+                  fieldName="INSTANCE" language="Scriban"
+                  extensions="scriban-txt;sbn-txt;sbntxt"/>
+        <fileType name="Scriban HTML" implementationClass="cool.nofish.scriban.ScribanHtmlFileType"
+                  fieldName="INSTANCE" language="Scriban"
+                  extensions="scriban-html;scriban-htm;sbn-html;sbn-htm;sbnhtml;sbnhtm"/>
+        <fileType name="Scriban CSharp" implementationClass="cool.nofish.scriban.ScribanCSharpFileType"
+                  fieldName="INSTANCE" language="Scriban" extensions="scriban-cs;sbn-cs;sbncs"/>
+
+        <completion.contributor implementationClass="cool.nofish.scriban.completion.ScribanCompletionContributor"/>
+
+        <lang.syntaxHighlighterFactory language="Scriban"
+                                       implementationClass="cool.nofish.scriban.highlighting.ScribanSyntaxHighlighterFactory"/>
+        <lang.braceMatcher language="Scriban"
+                           implementationClass="cool.nofish.scriban.editor.ScribanPairedBraceMatcher"/>
+        <lang.commenter language="Scriban"
+                        implementationClass="cool.nofish.scriban.editor.ScribanCommenter"/>
+        <typedHandler implementation="cool.nofish.scriban.editor.ScribanTypedHandlerDelegate"/>
+        <enterHandlerDelegate implementation="cool.nofish.scriban.editor.ScribanEnterHandlerDelegate"/>
+
+        <!-- If the plugin is published on JetBrains Marketplace, errors reported by users are available on the plugin page.
+             See https://plugins.jetbrains.com/docs/marketplace/error-handler.html#developers-side for details. -->
+        <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
+    </extensions>
+    
+</idea-plugin>

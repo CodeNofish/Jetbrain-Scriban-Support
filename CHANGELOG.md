@@ -1,0 +1,12 @@
+<!-- Keep a Changelog guide -> https://keepachangelog.com -->
+
+# Scriban Support Changelog
+
+## [Unreleased]
+
+### Added
+
+- Scriban file types for `.scriban`, `.sbn`, text, HTML and C# template variants.
+- Lexer-based syntax highlighting for scripts and embedded `{{ ... }}` snippets.
+- Bracket matching, auto-closing/surrounding pairs, commenter and VSCode-compatible indentation rules.
+- JUnit tests for file type registration, lexer tokens, highlighting and editor rules.
