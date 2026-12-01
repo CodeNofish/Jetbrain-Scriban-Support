@@ -1,5 +1,6 @@
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
+import org.jetbrains.intellij.platform.gradle.models.ProductRelease
 
 plugins {
     id("org.jetbrains.kotlin.jvm")
@@ -43,14 +44,24 @@ intellijPlatform {
 
     pluginVerification {
         ides {
-            listOf(
-                IntelliJPlatformType.IntellijIdeaUltimate,
-                IntelliJPlatformType.PyCharmCommunity,
-                IntelliJPlatformType.PyCharmProfessional,
-                IntelliJPlatformType.GoLand,
-                IntelliJPlatformType.Rider,
-            ).forEach { type ->
-                create(type, "2026.2.5")
+            select {
+                types = listOf(
+                    IntelliJPlatformType.IntellijIdea,
+                    IntelliJPlatformType.PyCharm,
+                    IntelliJPlatformType.GoLand,
+                    IntelliJPlatformType.Rider,
+                    IntelliJPlatformType.CLion,
+                    IntelliJPlatformType.WebStorm,
+                    IntelliJPlatformType.PhpStorm,
+                    IntelliJPlatformType.RubyMine,
+                    IntelliJPlatformType.DataGrip,
+                    IntelliJPlatformType.DataSpell,
+                    IntelliJPlatformType.AndroidStudio,
+                    IntelliJPlatformType.RustRover,
+                )
+                channels = listOf(ProductRelease.Channel.RELEASE)
+                sinceBuild = "262"
+                untilBuild = "262.*"
             }
         }
     }

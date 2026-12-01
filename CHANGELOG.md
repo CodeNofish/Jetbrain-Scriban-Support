@@ -10,4 +10,4 @@
 - Lexer-based syntax highlighting for scripts and embedded `{{ ... }}` snippets.
 - Bracket matching, auto-closing/surrounding pairs, commenter and VSCode-compatible indentation rules.
 - JUnit tests for file type registration, lexer tokens, highlighting and editor rules.
-- Platform-only dependency and compatibility verification for Rider, GoLand, PyCharm and other JetBrains IDEs.
+- Platform-only dependency and compatibility verification for all major JetBrains IDEs, with a GitHub Actions verification workflow.

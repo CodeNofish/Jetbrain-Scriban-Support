@@ -15,12 +15,20 @@ Its behavior is aligned with the [Scriban VSCode extension](https://github.com/l
 The plugin depends only on `com.intellij.modules.platform`, so it can be installed in any JetBrains IDE built on that module, including:
 
 - IntelliJ IDEA
+- PyCharm
 - Rider
 - GoLand
-- PyCharm Community / Professional
-- Other JetBrains IDEs (WebStorm, PhpStorm, CLion, RubyMine, DataGrip, etc.)
+- CLion
+- WebStorm
+- PhpStorm
+- RubyMine
+- DataGrip
+- DataSpell
+- Android Studio
+- RustRover
+- Other JetBrains IDEs built on `com.intellij.modules.platform`
 
-Run `./gradlew verifyPlugin` to check the plugin archive against these products with IntelliJ Plugin Verifier.
+Run `./gradlew verifyPlugin` to check the plugin archive against all of these products with IntelliJ Plugin Verifier. The `verify.yml` GitHub Actions workflow runs the same verification on pushes, pull requests and manual dispatch, and uploads the report as an artifact.
 
 ## File extensions
 
@@ -43,6 +51,7 @@ On Windows use `gradlew.bat check`.
 ## CI/CD
 
 - `build.yml` runs `check` and `buildPlugin` on pushes, pull requests and manual dispatch, and uploads the plugin ZIP as an artifact.
+- `verify.yml` runs IntelliJ Plugin Verifier across all supported IDE products and uploads the verification report.
 - `publish.yml` publishes to JetBrains Marketplace when a GitHub Release is published, or when triggered manually with a version input. The `v` prefix of a release tag is stripped automatically.
 
 To enable publishing, add a repository secret named `JETBRAINS_MARKETPLACE_TOKEN` containing a JetBrains Marketplace permanent token with plugin upload permission. Publishing uses the `publishPlugin` task; set `JETBRAINS_MARKETPLACE_TOKEN` locally to publish from your machine.
