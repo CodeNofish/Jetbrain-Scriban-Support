@@ -11,3 +11,5 @@
 - Bracket matching, auto-closing/surrounding pairs, commenter and VSCode-compatible indentation rules.
 - JUnit tests for file type registration, lexer tokens, highlighting and editor rules.
 - Platform-only dependency and compatibility verification for all major JetBrains IDEs, with a GitHub Actions verification workflow.
+- **Run Scriban Template** editor context action with a bundled .NET 8 Scriban renderer, optional JSON model and local output file.
+- Model JSON auto-detection, relative `include` support and generated-file notification.

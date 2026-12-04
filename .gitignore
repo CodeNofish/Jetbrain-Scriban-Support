@@ -4,5 +4,7 @@
 .kotlin
 .qodana
 build
+scriban-renderer/bin/
+scriban-renderer/obj/
 /Reference~/
 .codebuddy/

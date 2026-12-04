@@ -1,3 +1,4 @@
+import org.gradle.language.jvm.tasks.ProcessResources
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import org.jetbrains.intellij.platform.gradle.models.ProductRelease
@@ -26,6 +27,33 @@ dependencies {
 // No .form files are used; skip GUI instrumentation to avoid JDK-layout-dependent failures.
 tasks.named("instrumentCode") { enabled = false }
 tasks.named("instrumentTestCode") { enabled = false }
+
+val scribanRendererProjectDir = layout.projectDirectory.dir("scriban-renderer")
+val scribanRendererOutputDir = layout.buildDirectory.dir("scriban-renderer")
+
+val publishScribanRenderer = tasks.register<Exec>("publishScribanRenderer") {
+    group = "scriban"
+    description = "Publishes the Scriban renderer bundled with the plugin."
+    workingDir = scribanRendererProjectDir.asFile
+    commandLine(
+        "dotnet",
+        "publish",
+        "ScribanRenderer.csproj",
+        "-c",
+        "Release",
+        "-o",
+        scribanRendererOutputDir.get().asFile.absolutePath
+    )
+    inputs.dir(scribanRendererProjectDir)
+    outputs.dir(scribanRendererOutputDir)
+}
+
+tasks.named<ProcessResources>("processResources") {
+    dependsOn(publishScribanRenderer)
+    from(scribanRendererOutputDir) {
+        into("scriban-renderer")
+    }
+}
 
 intellijPlatform {
     pluginConfiguration {

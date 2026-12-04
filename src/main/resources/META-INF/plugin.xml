@@ -16,10 +16,20 @@
     <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
          Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
     <description><![CDATA[
-        Scriban template language support: syntax highlighting and editor assistance
-        for Scriban scripts and mixed Scriban/HTML, text, and C# templates.
+        Scriban template language support: syntax highlighting, editor assistance and
+        right-click template rendering to a local file for Scriban scripts and mixed
+        Scriban/HTML, text, and C# templates.
         Works in IntelliJ IDEA, Rider, GoLand, PyCharm and other JetBrains IDEs.
         ]]></description>
+
+    <actions>
+        <action id="cool.nofish.scriban.runTemplate"
+                class="cool.nofish.scriban.actions.RunScribanTemplateAction"
+                text="Run Scriban Template"
+                description="Render the current Scriban template to a local file">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
 
     <!-- Extensions defined by the plugin.
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
@@ -49,6 +59,7 @@
         <!-- If the plugin is published on JetBrains Marketplace, errors reported by users are available on the plugin page.
              See https://plugins.jetbrains.com/docs/marketplace/error-handler.html#developers-side for details. -->
         <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
+        <notificationGroup id="Scriban" displayType="BALLOON"/>
     </extensions>
     
 </idea-plugin>

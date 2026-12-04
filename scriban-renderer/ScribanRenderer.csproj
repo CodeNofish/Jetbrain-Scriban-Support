@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>ScribanRenderer</AssemblyName>
+    <RootNamespace>ScribanRenderer</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Scriban" Version="7.5.3" />
+  </ItemGroup>
+
+  <Target Name="WriteRendererManifest" AfterTargets="Publish">
+    <ItemGroup>
+      <PublishedRendererFile Include="$(PublishDir)*" Exclude="$(PublishDir)files.txt" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(PublishDir)files.txt"
+                      Lines="@(PublishedRendererFile->'%(Filename)%(Extension)')"
+                      Overwrite="true" />
+  </Target>
+</Project>

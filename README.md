@@ -9,6 +9,14 @@ Its behavior is aligned with the [Scriban VSCode extension](https://github.com/l
 - Highlights Scriban snippets inside mixed templates delimited by `{{ ... }}` and `{%{ ... }%}`.
 - Provides lightweight HTML/C# host highlighting for mixed template files.
 - Supports `#` line comments, `{%{ ... }%}` block comments, bracket matching, auto-closing/surrounding pairs, and VSCode-compatible indentation rules.
+- Adds **Run Scriban Template** to the editor context menu: renders the current `.scriban`/`.sbn`/variant template to a local file using the bundled Scriban renderer.
+- Auto-detects a model JSON file next to the template (`<name>.json`, `<name>.model.json` or `model.json`), or lets you choose one in the run dialog.
+
+## Running a template
+
+Right-click an open Scriban template and choose **Run Scriban Template**. Select the optional model JSON and the output file, then click **Run**. The generated file is saved locally and opened in the editor when rendering succeeds.
+
+The bundled renderer is a .NET 8 console app using the official `Scriban` NuGet package, so the IDE machine needs the .NET 8 runtime. Set `SCRIBAN_DOTNET` to a custom `dotnet` executable path if it is not on `PATH`. `include` directives are resolved relative to the template file's directory.
 
 ## Supported IDEs
 
@@ -46,7 +54,8 @@ Run `./gradlew verifyPlugin` to check the plugin archive against all of these pr
 ```
 
 On Windows use `gradlew.bat check`.
-`check` runs the JUnit unit tests covering file type registration, lexer tokens, highlighting mappings and editor rules.
+`check` runs the JUnit unit tests covering file type registration, lexer tokens, highlighting mappings, editor rules and template runner helpers.
+`buildPlugin` also publishes the bundled .NET renderer into the plugin archive; a .NET 8 SDK is required for that step.
 
 ## CI/CD
 

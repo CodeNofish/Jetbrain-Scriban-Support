@@ -28,6 +28,7 @@ class ScribanFileTypeTest {
         expected.forEach { (extension, fileType) ->
             assertEquals(extension, fileType, ScribanFileTypes.forExtension(extension))
             assertEquals(".$extension", fileType, ScribanFileTypes.forExtension(".$extension"))
+            assertEquals(extension.uppercase(), fileType, ScribanFileTypes.forExtension(extension.uppercase()))
         }
         assertEquals(expected.size, ScribanFileTypes.extensions.size)
         assertNull(ScribanFileTypes.forExtension("txt"))
