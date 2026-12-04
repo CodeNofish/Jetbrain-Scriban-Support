@@ -7,7 +7,7 @@ import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.CommonDataKeys
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.fileEditor.FileDocumentManager
-import com.intellij.openapi.fileEditor.FileEditorManager
+import com.intellij.openapi.fileEditor.OpenFileDescriptor
 import com.intellij.openapi.progress.ProgressIndicator
 import com.intellij.openapi.progress.ProgressManager
 import com.intellij.openapi.progress.Task
@@ -74,7 +74,7 @@ class RunScribanTemplateAction : AnAction() {
 
                 ApplicationManager.getApplication().invokeLater {
                     LocalFileSystem.getInstance().refreshAndFindFileByIoFile(output)?.let { generatedFile ->
-                        FileEditorManager.getInstance(project).openFile(generatedFile, true)
+                        OpenFileDescriptor(project, generatedFile).navigate(true)
                     }
                     NotificationGroupManager.getInstance()
                         .getNotificationGroup(NOTIFICATION_GROUP)

@@ -13,3 +13,7 @@
 - Platform-only dependency and compatibility verification for all major JetBrains IDEs, with a GitHub Actions verification workflow.
 - **Run Scriban Template** editor context action with a bundled .NET 8 Scriban renderer, optional JSON model and local output file.
 - Model JSON auto-detection, relative `include` support and generated-file notification.
+
+### Fixed
+
+- Replaced the deprecated `FileEditorManager.openFile(VirtualFile, boolean)` call with `OpenFileDescriptor.navigate(true)` reported by Plugin Verifier.
